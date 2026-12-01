@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html.a11y-large-font {
+    font-size: 19px;
+  }
+
+  html.a11y-high-contrast body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  html.a11y-high-contrast .glass-panel {
+    background-color: #050505 !important;
+    border-color: #38bdf8 !important;
+    border-width: 2px !important;
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+.glass-panel {
+  background: linear-gradient(145deg, rgba(13, 21, 42, 0.82), rgba(8, 13, 29, 0.9));
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.glass-panel-hover {
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow: 0 0 32px -8px rgba(34, 211, 238, 0.28);
+}
+
+.hero-grid-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.16), transparent 40%),
+    radial-gradient(circle at 80% 15%, rgba(20, 184, 166, 0.14), transparent 38%),
+    linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+}
