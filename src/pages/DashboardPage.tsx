@@ -27,7 +27,7 @@ export function DashboardPage() {
   const [quickPrompt, setQuickPrompt] = useState('');
   const navigate = useNavigate();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['dashboard-summary'],
     queryFn: dashboardApi.summary,
   });
@@ -92,6 +92,11 @@ export function DashboardPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      {isError && (
+        <div role="alert" className="rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200">
+          The dashboard could not load its data. Check that the backend is running and that VITE_API_URL points to it.
+        </div>
+      )}
       {/* Welcome + Search */}
       <section className="glass-panel rounded-3xl p-6 sm:p-8 space-y-5 shadow-glow">
         <div className="flex flex-wrap items-center justify-between gap-4">
